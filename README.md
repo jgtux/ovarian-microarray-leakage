@@ -37,7 +37,7 @@ Three things about this file that bite:
 Classifier everywhere: nearest centroid on standardised probes (what microarray papers
 of 2002 actually used). Splits: leave-one-out.
 
-**Real labels — the signal is strong enough that leakage is invisible in accuracy:**
+**Real labels: the signal is strong enough that leakage is invisible in accuracy:**
 
 | protocol | balanced acc | 95 % CI | errors | AUC |
 |---|---|---|---|---|
@@ -48,7 +48,7 @@ of 2002 actually used). Splits: leave-one-out.
 
 k chosen inside 42 of 43 outer folds: 30 (once 100).
 
-**Random labels — same pipeline, labels shuffled, so there is nothing to learn:**
+**Random labels: same pipeline, labels shuffled, so there is nothing to learn:**
 
 | probes k | leaky, mean (max) | honest, mean (max) |
 |---|---|---|
@@ -60,13 +60,13 @@ k chosen inside 42 of 43 outer folds: 30 (once 100).
 Ten shuffles per k. At k=30 one shuffle reached **balanced accuracy 1.000 on labels
 that are pure noise**, while the honest pipeline never exceeded 0.687 on the same data.
 
-* **Noise probes + random labels:** append 2,000 Gaussian pseudo-probes, keep k=10 —
+* **Noise probes + random labels:** append 2,000 Gaussian pseudo-probes, keep k=10:
   leaky **0.900**, honest **0.461**.
 * **Permutation test** (honest pipeline, k=10, 200 label permutations): observed 0.900,
   null mean 0.551, 95th percentile 0.700, **p < 0.005** (0/200 permutations reached the
   observation). The real-label result is not a fluke of 5 normals.
 * **Unsupervised check** (PCA on all 49 arrays, 2 components = 21.9 % variance): the two
-  leukaemia lines sit **24.9** from the tumour centroid and **39.4** from the normal one —
+  leukaemia lines sit **24.9** from the tumour centroid and **39.4** from the normal one,
   nearer ovarian tumours, which is what one expects from carcinoma cell lines sharing an
   epithelial programme, and it required no labels at all.
 
@@ -111,9 +111,9 @@ both protocols, so any single sample's contribution can be inspected).
 
 ## Notebook
 
-`notebooks/ovarian.ipynb` is the narrative version of the same experiments — data checks,
+`notebooks/ovarian.ipynb` is the narrative version of the same experiments (data checks,
 the two protocols side by side, random-label sweep, permutation histogram, PCA of all 49
-arrays — with outputs stored, so it reads without being run. Execute it with:
+arrays), with outputs stored, so it reads without being run. Execute it with:
 
 ```bash
 uv pip install matplotlib jupyterlab        # already in requirements.txt
