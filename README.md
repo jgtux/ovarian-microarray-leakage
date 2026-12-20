@@ -14,22 +14,22 @@ survives when the pipeline stops peeking at the test data?
 
 | | |
 |---|---|
-| probe sets × samples | 7,129 × 49 |
+| probe sets x samples | 7,129 x 49 |
 | supervised task | 38 ovarian tumour vs 5 normal = **43 samples** |
 | unused samples | 2 leukaemia lines (unsupervised check), 3 pooled mixes, 1 prostate stroma |
-| replays | 4 `(dup)` arrays are re-hybridisations of another sample → 40 groups |
+| replays | 4 `(dup)` arrays are re-hybridisations of another sample -> 40 groups |
 | probes kept | 6,479 (log2, variance > 0.1) |
 | majority-class accuracy | 0.8837 |
 
 Three things about this file that bite:
 
 * Values are **Average Difference**, not log intensities, and 30 % of them are negative
-  (min −10,867). `log2(max(x,1))` is applied first (`src/prep.py`), or the matrix is
+  (min -10,867). `log2(max(x,1))` is applied first (`src/prep.py`), or the matrix is
   unusable.
 * 5 normals for 38 tumours. **Balanced accuracy**, not accuracy, or the metric is
   dominated by the majority class (predicting "tumour" alone scores 0.88).
 * 4 arrays are technical replays (`OVR1(dup)`, `MDAH2774(dup)`, `CAOV3(dup)`,
-  `Pool1(dup)`, pairwise r ≈ 0.92). A random split can put a sample and its replay on
+  `Pool1(dup)`, pairwise r ~ 0.92). A random split can put a sample and its replay on
   opposite sides, so splits are also run grouped by sample.
 
 ## Results
@@ -44,7 +44,7 @@ of 2002 actually used). Splits: leave-one-out.
 | leaky (probes chosen on all 43) | 0.900 | [0.70, 1.00] | 1/43 | **1.000** |
 | honest (probes chosen in-fold) | 0.900 | [0.70, 1.00] | 1/43 | 0.800 |
 | honest, grouped by replay | 0.887 | [0.69, 1.00] | 2/43 | 0.800 |
-| honest, nested CV (k inside fold) | 0.900 | [0.70, 1.00] | 1/43 | – |
+| honest, nested CV (k inside fold) | 0.900 | [0.70, 1.00] | 1/43 | - |
 
 k chosen inside 42 of 43 outer folds: 30 (once 100).
 
@@ -103,7 +103,7 @@ both protocols, so any single sample's contribution can be inspected).
 
 * 43 samples, 5 normals: every CI spans a quarter of the metric's range. The p-value is
   the load-bearing statistic, not the point estimate.
-* Probe-level, not gene-level: no probe→gene mapping, no multiple-testing correction on
+* Probe-level, not gene-level: no probe->gene mapping, no multiple-testing correction on
   the 6,479 F-tests, no shrinkage toward a pooled variance.
 * Average Difference values are a 2001-era Affymetrix export; RMA/GCRMA normalisation
   would give different (likely slightly better) numbers.
